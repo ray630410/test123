@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>企業形象官網</title>
+<style>
+    :root {
+        --primary-color: #002b5c;  /* 主色 */
+        --secondary-color: #00509e; /* 次色 */
+        --accent-color: #ffd500;   /* 強調色 */
+        --text-color: #fff;        /* 文字色 */
+        --bg-light: #f9f9f9;       /* 淺背景 */
+        --max-width: 1200px;
+    }
+    body {
+        margin: 0;
+        font-family: "Noto Sans TC", sans-serif;
+        background-color: var(--bg-light);
+        color: #333;
+        line-height: 1.6;
+    }
+    header {
+        background-color: var(--primary-color);
+        color: var(--text-color);
+        padding: 1rem;
+    }
+    nav ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    nav ul li {
+        margin: 0.5rem 0;
+    }
+    nav a {
+        color: var(--text-color);
+        text-decoration: none;
+        font-weight: bold;
+    }
+    nav a:hover {
+        color: var(--accent-color);
+    }
+    @media (min-width: 768px) {
+        nav ul {
+            flex-direction: row;
+            justify-content: center;
+        }
+        nav ul li {
+            margin: 0 1rem;
+        }
+    }
+    .hero {
+        background: linear-gradient(rgba(0,43,92,0.7), rgba(0,43,92,0.7)), url('https://picsum.photos/1600/600?random=10') center/cover no-repeat;
+        color: var(--text-color);
+        text-align: center;
+        padding: 4rem 1rem;
+    }
+    .hero h1 {
+        font-size: 2rem;
+        margin: 0;
+    }
+    .hero p {
+        font-size: 1.1rem;
+    }
+    main {
+        max-width: var(--max-width);
+        margin: auto;
+        padding: 1rem;
+    }
+    section {
+        margin-bottom: 2rem;
+    }
+    h2 {
+        border-bottom: 3px solid var(--secondary-color);
+        padding-bottom: 0.5rem;
+        color: var(--primary-color);
+    }
+    .about, .services, .portfolio {
+        background: #fff;
+        padding: 1rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .services-grid, .portfolio-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    .service-item, .portfolio-item {
+        background: var(--bg-light);
+        border-radius: 8px;
+        padding: 1rem;
+        text-align: center;
+    }
+    .portfolio-item img {
+        border-radius: 8px;
+    }
+    @media (min-width: 768px) {
+        .services-grid, .portfolio-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+    footer {
+        background-color: var(--primary-color);
+        color: var(--text-color);
+        text-align: center;
+        padding: 1rem;
+        font-size: 0.9rem;
+    }
+
+     /* 浮動泡泡樣式 */
+  .floating-bubble {
+    position: fixed;      /* 固定位置 */
+    bottom: 20px;         /* 距離底部20px */
+    right: 20px;          /* 距離右側20px */
+    width: 100px;         /* 寬度100px */
+    height: 100px;        /* 高度100px */
+    background-color: #004080;
+    border-radius: 50%;   /* 變成圓形 */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 1000;
+    transition: background-color 0.3s ease;
+  }
+  .floating-bubble:hover,
+  .floating-bubble:focus {
+    background-color: #0066cc;
+    outline: none;
+  }
+  .floating-bubble svg {
+    width: 50px;
+    height: 50px;
+    fill: white;
+  }
+</style>
+</head>
+<body>
+<header role="banner">
+    <nav role="navigation" aria-label="主要導覽">
+        <ul>
+            <li><a href="#about">關於我們</a></li>
+            <li><a href="#services">服務項目</a></li>
+            <li><a href="#portfolio">作品集</a></li>
+            <li><a href="#contact">聯絡我們</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero" role="region" aria-label="公司形象橫幅">
+    <h1>專業 · 創新 · 信賴</h1>
+    <p>我們致力於為客戶提供卓越的解決方案</p>
+</section>
+
+<main role="main">
+    <section id="about" class="about" aria-labelledby="about-title">
+        <h2 id="about-title">關於我們</h2>
+        <p>本公司成立於 2010 年，專注於提供創新、穩定且具競爭力的企業解決方案，服務涵蓋各行各業，協助客戶實現數位轉型。</p>
+    </section>
+
+    <section id="services" class="services" aria-labelledby="services-title">
+        <h2 id="services-title">服務項目</h2>
+        <div class="services-grid">
+            <div class="service-item">
+                <h3>網站開發</h3>
+                <p>響應式網站、電子商務平台與客製化系統。</p>
+            </div>
+            <div class="service-item">
+                <h3>品牌設計</h3>
+                <p>專業的品牌識別與視覺設計服務。</p>
+            </div>
+            <div class="service-item">
+                <h3>數位行銷</h3>
+                <p>整合行銷策略，幫助品牌拓展市場。</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="portfolio" aria-labelledby="portfolio-title">
+        <h2 id="portfolio-title">作品集</h2>
+        <div class="portfolio-grid" role="list">
+            <div class="portfolio-item" role="listitem">
+                
+                <img src="https://picsum.photos/400/300?random=1" alt="企業官網專案">
+
+                <p>企業官網專案</p>
+            </div>
+            <div class="portfolio-item" role="listitem">
+                <img src="https://picsum.photos/400/300?random=2" alt="電商平台專案">
+                <p>電商平台專案</p>
+            </div>
+            <div class="portfolio-item" role="listitem">
+                <img src="https://picsum.photos/400/300?random=3" alt="品牌設計專案">
+                <p>品牌設計專案</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">聯絡我們</h2>
+        <p>Email: <a href="mailto:info@company.com">info@company.com</a></p>
+        <p>電話: 02-1234-5678</p>
+        <p>地址: 台北市中正區企業路 123 號</p>
+    </section>
+</main>
+
+<footer role="contentinfo">
+    <p>&copy; 2025 企業名稱. 版權所有。</p>
+</footer>
+</body>
+</html>
+
+<a href="index.html" class="floating-bubble" role="button" aria-label="首頁">
+  <!-- 房子 SVG 圖示 -->
+  <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <path d="M32 12l22 22h-6v18h-12v-12h-8v12h-12v-18h-6z"/>
+  </svg>
+</a>
+

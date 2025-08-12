@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自我介紹</title>
+<style>
+    :root {
+        --primary-color: #000;
+        --text-color: #fff;
+        --accent-color: #888;
+        --highlight-color: #ffd700;
+        --max-width: 1000px;
+    }
+
+    body {
+        margin: 0;
+        font-family: "Noto Sans TC", sans-serif;
+        background-color: var(--primary-color);
+        color: var(--text-color);
+        line-height: 1.6;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 8px;
+    }
+
+    a {
+        color: var(--highlight-color);
+        text-decoration: none;
+    }
+    a:hover {
+        text-decoration: underline;
+    }
+
+    /* 頁首區塊 */
+    header {
+        text-align: center;
+        padding: 3rem 1rem;
+        background: linear-gradient(to bottom, #111, #000);
+        position: relative;
+    }
+    /* 浮動圓角矩形 */
+    .banner-box {
+        display: inline-block;
+        background-color: rgba(255, 255, 255, 0.05);
+        padding: 1.5rem 2rem;
+        border-radius: 20px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+    header h1 {
+        margin: 0;
+        font-size: 2.2rem;
+    }
+    header p {
+        margin: 0.5rem 0;
+        color: var(--accent-color);
+    }
+
+    /* 主內容 */
+    main {
+        max-width: var(--max-width);
+        margin: auto;
+        padding: 1rem;
+    }
+    section {
+        margin-bottom: 2.5rem;
+    }
+    h2 {
+        border-bottom: 2px solid var(--accent-color);
+        padding-bottom: 0.5rem;
+        font-size: 1.5rem;
+        margin-top: 0;
+    }
+    p {
+        margin: 0.5rem 0;
+    }
+
+    /* 作品集排版 */
+    .portfolio-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    @media (min-width: 600px) {
+        .portfolio-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+    @media (min-width: 900px) {
+        .portfolio-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    /* 頁尾區塊 */
+    footer {
+        background-color: #fff;
+        color: #000;
+        text-align: center;
+        padding: 1rem;
+        font-size: 0.9rem;
+        border-top: 1px solid #ccc;
+    }
+</style>
+</head>
+<body>
+<!-- 頁首（橫幅） -->
+<header role="banner">
+    <div class="banner-box">
+        <h1>王小明</h1>
+        <p aria-label="個人標語">全端開發者 | 熱愛學習與分享</p>
+    </div>
+</header>
+
+<!-- 主內容 -->
+<main role="main">
+    <section aria-labelledby="about-me">
+        <h2 id="about-me">關於我</h2>
+        <p>您好，我是一名全端工程師，擁有超過 8 年的開發經驗。我喜歡學習新技術，將創意轉化為可運行的產品，並持續追求程式碼品質與效能的最佳化。</p>
+    </section>
+
+    <section aria-labelledby="life-experience">
+        <h2 id="life-experience">人生經歷</h2>
+        <p>1995 年出生於台北，自小對科技充滿熱情。</p>
+        <p>2013 年進入大學資訊工程系，專注於網頁技術與資料庫設計。</p>
+        <p>2017 年畢業後進入一家新創公司，負責前端開發。</p>
+        <p>2020 年創立個人接案事業，為多家企業打造專屬網站與系統。</p>
+    </section>
+
+    <section aria-labelledby="work-experience">
+        <h2 id="work-experience">工作經驗</h2>
+        <p><strong>前端工程師</strong> - 新創科技公司 (2017 - 2019)</p>
+        <p>負責公司產品的前端架構設計、UI/UX 優化，以及跨平台響應式設計。</p>
+        <p><strong>全端工程師</strong> - 自由接案 (2020 - 至今)</p>
+        <p>與客戶溝通需求，從前端到後端完整開發，專案包含電商平台、企業官網與內部管理系統。</p>
+    </section>
+
+    <section aria-labelledby="portfolio">
+        <h2 id="portfolio">作品集</h2>
+        <div class="portfolio-grid" role="list">
+            <div role="listitem">
+                <a href="enterprise.html"><img src="https://picsum.photos/400/300?random=1" alt="作品 1 預覽圖"></a>
+                <p>企業形象官網設計</p>
+            </div>
+            <div role="listitem">
+                <a href="shop.html"><img src="https://picsum.photos/400/300?random=2" alt="作品 2 預覽圖"></a>
+                <p>電商平台開發</p>
+            </div>
+            <div role="listitem">
+                <a href="blog.html"><img src="https://picsum.photos/400/300?random=3" alt="作品 3 預覽圖"></a>
+                <p>部落格與內容管理系統</p>
+            </div>
+            <div role="listitem">
+                <a href="class.html"><img src="https://picsum.photos/400/300?random=4" alt="作品 4 預覽圖"></a>
+                <p>線上課程平台</p>
+            </div>
+            <div role="listitem">
+                <img src="https://picsum.photos/400/300?random=5" alt="作品 5 預覽圖">
+                <p>活動報名系統</p>
+            </div>
+            <div role="listitem">
+                <img src="https://picsum.photos/400/300?random=6" alt="作品 6 預覽圖">
+                <p>內部專案管理工具</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- 頁尾 -->
+<footer role="contentinfo">
+    <p>&copy; 2025 王小明. 版權所有。</p>
+</footer>
+</body>
+</html>

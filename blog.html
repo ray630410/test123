@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>部落格與內容管理系統</title>
+<style>
+    :root {
+        --primary-color: #1a1a1a;
+        --secondary-color: #ff6600;
+        --text-color: #fff;
+        --bg-light: #f9f9f9;
+        --max-width: 1200px;
+    }
+    body {
+        margin: 0;
+        font-family: "Noto Sans TC", sans-serif;
+        background-color: var(--bg-light);
+        color: #333;
+        line-height: 1.6;
+    }
+    header {
+        background-color: var(--primary-color);
+        color: var(--text-color);
+        padding: 1rem;
+    }
+    nav ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    nav ul li {
+        margin: 0.5rem 0;
+    }
+    nav a {
+        color: var(--text-color);
+        text-decoration: none;
+        font-weight: bold;
+    }
+    nav a:hover {
+        color: var(--secondary-color);
+    }
+    @media (min-width: 768px) {
+        nav ul {
+            flex-direction: row;
+            justify-content: center;
+        }
+        nav ul li {
+            margin: 0 1rem;
+        }
+    }
+    .hero {
+        background: linear-gradient(rgba(26,26,26,0.6), rgba(26,26,26,0.6)), url('https://picsum.photos/1600/500?random=101') center/cover no-repeat;
+        color: var(--text-color);
+        text-align: center;
+        padding: 3rem 1rem;
+    }
+    .hero h1 {
+        font-size: 2rem;
+        margin: 0;
+    }
+    main {
+        max-width: var(--max-width);
+        margin: auto;
+        padding: 1rem;
+    }
+    section {
+        margin-bottom: 2rem;
+    }
+    h2 {
+        border-bottom: 3px solid var(--secondary-color);
+        padding-bottom: 0.5rem;
+        color: var(--primary-color);
+    }
+    .posts-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    .post-item {
+        background: #fff;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .post-item img {
+        width: 100%;
+        display: block;
+    }
+    .post-content {
+        padding: 1rem;
+    }
+    .post-content h3 {
+        margin-top: 0;
+    }
+    @media (min-width: 768px) {
+        .posts-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+    .about, .contact {
+        background: #fff;
+        padding: 1rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    footer {
+        background-color: var(--primary-color);
+        color: var(--text-color);
+        text-align: center;
+        padding: 1rem;
+        font-size: 0.9rem;
+    }
+</style>
+</head>
+<body>
+<header role="banner">
+    <nav role="navigation" aria-label="主要導覽">
+        <ul>
+            <li><a href="#latest">最新文章</a></li>
+            <li><a href="#about">關於我</a></li>
+            <li><a href="#contact">聯絡</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero" role="region" aria-label="網站橫幅">
+    <h1>我的部落格</h1>
+    <p>分享想法、故事與知識</p>
+</section>
+
+<main role="main">
+    <section id="latest" aria-labelledby="latest-title">
+        <h2 id="latest-title">最新文章</h2>
+        <div class="posts-grid" role="list">
+            <article class="post-item" role="listitem">
+                <img src="https://picsum.photos/400/250?random=1" alt="文章 1 預覽圖">
+                <div class="post-content">
+                    <h3>文章標題一</h3>
+                    <p>文章摘要內容，吸引用戶點擊閱讀更多...</p>
+                </div>
+            </article>
+            <article class="post-item" role="listitem">
+                <img src="https://picsum.photos/400/250?random=2" alt="文章 2 預覽圖">
+                <div class="post-content">
+                    <h3>文章標題二</h3>
+                    <p>文章摘要內容，吸引用戶點擊閱讀更多...</p>
+                </div>
+            </article>
+            <article class="post-item" role="listitem">
+                <img src="https://picsum.photos/400/250?random=3" alt="文章 3 預覽圖">
+                <div class="post-content">
+                    <h3>文章標題三</h3>
+                    <p>文章摘要內容，吸引用戶點擊閱讀更多...</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section id="about" class="about" aria-labelledby="about-title">
+        <h2 id="about-title">關於我</h2>
+        <p>這是一個分享生活、工作與興趣的部落格，我熱愛寫作與攝影，喜歡探索新事物，並透過文字與照片記錄下來。</p>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">聯絡我</h2>
+        <p>Email: <a href="mailto:blog@example.com">blog@example.com</a></p>
+        <p>社群媒體：<a href="#">Facebook</a> | <a href="#">Instagram</a></p>
+    </section>
+</main>
+
+<footer role="contentinfo">
+    <p>&copy; 2025 我的部落格. 版權所有。</p>
+</footer>
+</body>
+</html>
